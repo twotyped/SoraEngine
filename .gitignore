@@ -11,5 +11,8 @@ Logs/
 
 vcpkg_installed/
 
-Shaders/
+build/
+out/
+CMakeUserPresets.json
+
 Assets/

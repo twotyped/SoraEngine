@@ -3,10 +3,6 @@
 #include <Core/Application/Public/Application.h>
 #include <Runtime/RHI/Public/RHIDevice.h>
 
-#ifndef SORA_DEBUG
-    #pragma comment(linker, "/SUBSYSTEM:windows /ENTRY:mainCRTStartup")
-#endif
-
 class SandboxApplication : public Sora::Application {
 public:
     SandboxApplication();

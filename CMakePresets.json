@@ -1,0 +1,45 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "VCPKG_APPLOCAL_DEPS": "ON"
+      }
+    },
+    {
+      "name": "vs2022",
+      "displayName": "Visual Studio 2022 (x64)",
+      "inherits": "base",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64"
+    },
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 2026 (x64)",
+      "inherits": "base",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64"
+    },
+    {
+      "name": "ninja-multi",
+      "displayName": "Ninja Multi-Config (CLI/CI)",
+      "inherits": "base",
+      "generator": "Ninja Multi-Config"
+    }
+  ],
+  "buildPresets": [
+    { "name": "vs2022-Debug",   "configurePreset": "vs2022",      "configuration": "Debug" },
+    { "name": "vs2022-Release", "configurePreset": "vs2022",      "configuration": "Release" },
+    { "name": "vs2026-Debug",   "configurePreset": "vs2026",      "configuration": "Debug" },
+    { "name": "vs2026-Release", "configurePreset": "vs2026",      "configuration": "Release" },
+    { "name": "ninja-multi-Debug",   "configurePreset": "ninja-multi", "configuration": "Debug" },
+    { "name": "ninja-multi-Release", "configurePreset": "ninja-multi", "configuration": "Release" }
+  ]
+}
